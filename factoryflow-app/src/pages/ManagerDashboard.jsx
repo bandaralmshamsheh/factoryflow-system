@@ -6,9 +6,10 @@ import ProductionTable from "../components/ProductionTable";
 import ProgressBar from "../components/ProgressBar";
 
 function ManagerDashboard() {
-  const { entries } = useContext(ProductionContext);
+  const { todayEntries } =
+    useContext(ProductionContext);
 
-  const totalProduction = entries.reduce(
+  const totalProduction = todayEntries.reduce(
     (sum, entry) => sum + Number(entry.pieces || 0),
     0
   );
@@ -24,7 +25,7 @@ function ManagerDashboard() {
       : 0;
 
   const linePerformance = productionLines.map((line) => {
-    const produced = entries
+    const produced = todayEntries
       .filter((entry) => entry.line === line.name)
       .reduce(
         (sum, entry) => sum + Number(entry.pieces || 0),
@@ -57,8 +58,8 @@ function ManagerDashboard() {
       : 0;
 
   const lastEntry =
-    entries.length > 0
-      ? entries[entries.length - 1]
+    todayEntries.length > 0
+      ? todayEntries[todayEntries.length - 1]
       : null;
 
   return (
@@ -104,8 +105,8 @@ function ManagerDashboard() {
         />
 
         <StatCard
-          title="Records"
-          value={entries.length}
+          title="Today's Records"
+          value={todayEntries.length}
         />
       </div>
 
@@ -117,7 +118,7 @@ function ManagerDashboard() {
           marginTop: "20px",
         }}
       >
-        <h3>Factory Progress</h3>
+        <h3>Today's Factory Progress</h3>
 
         <p>
           {totalProduction} / {target} Pieces
@@ -148,12 +149,8 @@ function ManagerDashboard() {
           }}
         >
           <h3>Best Performing Line</h3>
-
           <h2>{bestLine?.name || "-"}</h2>
-
-          <p>
-            {bestLine?.produced || 0} Pieces
-          </p>
+          <p>{bestLine?.produced || 0} Pieces</p>
         </div>
 
         <div
@@ -164,12 +161,8 @@ function ManagerDashboard() {
           }}
         >
           <h3>Lowest Performing Line</h3>
-
           <h2>{worstLine?.name || "-"}</h2>
-
-          <p>
-            {worstLine?.produced || 0} Pieces
-          </p>
+          <p>{worstLine?.produced || 0} Pieces</p>
         </div>
 
         <div
@@ -180,10 +173,7 @@ function ManagerDashboard() {
           }}
         >
           <h3>Last Update</h3>
-
-          <p>
-            {lastEntry?.hour || "No Data"}
-          </p>
+          <p>{lastEntry?.hour || "No Data"}</p>
         </div>
       </div>
 
@@ -195,7 +185,7 @@ function ManagerDashboard() {
           marginTop: "20px",
         }}
       >
-        <h3>Line Performance</h3>
+        <h3>Today's Line Performance</h3>
 
         {linePerformance.map((line) => (
           <div
@@ -220,7 +210,7 @@ function ManagerDashboard() {
         ))}
       </div>
 
-      <ProductionTable entries={entries} />
+      <ProductionTable entries={todayEntries} />
     </>
   );
 }
