@@ -6,11 +6,15 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
     try {
+      setLoading(true);
+      setError("");
+
       await signInWithEmailAndPassword(
         auth,
         email,
@@ -18,6 +22,8 @@ function Login() {
       );
     } catch (err) {
       setError("Invalid email or password");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -28,30 +34,48 @@ function Login() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        background: "#0f172a",
+        background:
+          "linear-gradient(135deg,#020617,#0f172a,#1e293b)",
+        padding: "20px",
       }}
     >
       <form
         onSubmit={handleLogin}
         style={{
-          width: "350px",
+          width: "100%",
+          maxWidth: "420px",
           background: "#1e293b",
-          padding: "25px",
-          borderRadius: "12px",
+          padding: "30px",
+          borderRadius: "20px",
+          boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
         }}
       >
-        <h2 style={{ color: "white" }}>
-          FactoryFlow Login
-        </h2>
+        <h1
+          style={{
+            color: "white",
+            marginBottom: "5px",
+          }}
+        >
+          FactoryFlow
+        </h1>
+
+        <p
+          style={{
+            color: "#94a3b8",
+            marginBottom: "25px",
+          }}
+        >
+          Production Monitoring System
+        </p>
 
         {error && (
           <div
             style={{
               background: "#dc2626",
               color: "white",
-              padding: "10px",
+              padding: "12px",
               marginBottom: "15px",
-              borderRadius: "8px",
+              borderRadius: "10px",
             }}
           >
             {error}
@@ -65,9 +89,11 @@ function Login() {
           onChange={(e) => setEmail(e.target.value)}
           style={{
             width: "100%",
-            padding: "12px",
-            marginTop: "15px",
-            marginBottom: "10px",
+            padding: "14px",
+            marginBottom: "15px",
+            borderRadius: "10px",
+            border: "1px solid #475569",
+            boxSizing: "border-box",
           }}
         />
 
@@ -78,22 +104,29 @@ function Login() {
           onChange={(e) => setPassword(e.target.value)}
           style={{
             width: "100%",
-            padding: "12px",
-            marginBottom: "15px",
+            padding: "14px",
+            marginBottom: "20px",
+            borderRadius: "10px",
+            border: "1px solid #475569",
+            boxSizing: "border-box",
           }}
         />
 
         <button
           type="submit"
+          disabled={loading}
           style={{
             width: "100%",
-            padding: "12px",
+            padding: "14px",
             background: "#2563eb",
             color: "white",
             border: "none",
+            borderRadius: "10px",
+            fontWeight: "700",
+            cursor: "pointer",
           }}
         >
-          Login
+          {loading ? "Logging in..." : "Login"}
         </button>
       </form>
     </div>
