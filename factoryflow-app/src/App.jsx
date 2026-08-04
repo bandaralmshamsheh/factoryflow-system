@@ -21,35 +21,28 @@ function ManagerApp() {
   return (
     <ProductionProvider>
       <MainLayout>
+        <Navigation
+          screen={screen}
+          setScreen={setScreen}
+        />
+
         <div
           style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: "15px",
-            flexWrap: "wrap",
-            marginBottom: "25px",
+            marginTop: "20px",
           }}
         >
-          <Navigation
-            screen={screen}
-            setScreen={setScreen}
-          />
+          {screen === "manager" && (
+            <ManagerDashboard />
+          )}
 
-          <LogoutButton />
+          {screen === "supervisor" && (
+            <SupervisorScreen />
+          )}
+
+          {screen === "reports" && (
+            <Reports />
+          )}
         </div>
-
-        {screen === "manager" && (
-          <ManagerDashboard />
-        )}
-
-        {screen === "supervisor" && (
-          <SupervisorScreen />
-        )}
-
-        {screen === "reports" && (
-          <Reports />
-        )}
       </MainLayout>
     </ProductionProvider>
   );
@@ -63,7 +56,7 @@ function SupervisorApp() {
           style={{
             display: "flex",
             justifyContent: "flex-end",
-            marginBottom: "25px",
+            marginBottom: "20px",
           }}
         >
           <LogoutButton />
