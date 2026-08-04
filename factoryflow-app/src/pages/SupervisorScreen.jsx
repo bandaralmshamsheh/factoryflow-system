@@ -8,7 +8,9 @@ function SupervisorScreen() {
   const [line, setLine] = useState(productionLines[0].name);
   const [hour, setHour] = useState("");
   const [pieces, setPieces] = useState("");
+  const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
     if (!line || !hour || !pieces) {
@@ -16,21 +18,31 @@ function SupervisorScreen() {
       return;
     }
 
-    await addEntry({
-      line,
-      hour,
-      pieces: Number(pieces),
-      createdAt: Date.now(),
-    });
+    try {
+      setSaving(true);
 
-    setHour("");
-    setPieces("");
+      await addEntry({
+        line,
+        hour,
+        pieces: Number(pieces),
+        notes,
+        createdAt: Date.now(),
+      });
 
-    setMessage("Production saved successfully ✅");
+      setHour("");
+      setPieces("");
+      setNotes("");
 
-    setTimeout(() => {
-      setMessage("");
-    }, 3000);
+      setMessage("Production saved successfully ✅");
+
+      setTimeout(() => {
+        setMessage("");
+      }, 3000);
+    } catch (error) {
+      setMessage("Failed to save production ❌");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -42,18 +54,22 @@ function SupervisorScreen() {
       <div
         style={{
           background: "#1e293b",
-          padding: "20px",
-          borderRadius: "12px",
+          padding: "24px",
+          borderRadius: "16px",
           marginTop: "20px",
+          maxWidth: "700px",
         }}
       >
         {message && (
           <div
             style={{
-              background: "#16a34a",
+              background: message.includes("✅")
+                ? "#16a34a"
+                : "#dc2626",
               padding: "12px",
               borderRadius: "8px",
               marginBottom: "15px",
+              color: "#fff",
             }}
           >
             {message}
@@ -74,7 +90,10 @@ function SupervisorScreen() {
           }}
         >
           {productionLines.map((lineItem) => (
-            <option key={lineItem.id} value={lineItem.name}>
+            <option
+              key={lineItem.id}
+              value={lineItem.name}
+            >
               {lineItem.name}
             </option>
           ))}
@@ -99,6 +118,7 @@ function SupervisorScreen() {
 
         <input
           type="number"
+          placeholder="Enter quantity"
           value={pieces}
           onChange={(e) => setPieces(e.target.value)}
           style={{
@@ -110,19 +130,42 @@ function SupervisorScreen() {
           }}
         />
 
+        <label>Notes</label>
+
+        <textarea
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder="Optional notes"
+          rows={3}
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginTop: "5px",
+            marginBottom: "15px",
+            borderRadius: "8px",
+            resize: "vertical",
+          }}
+        />
+
         <button
           onClick={handleSave}
+          disabled={saving}
           style={{
             width: "100%",
             padding: "14px",
-            background: "#2563eb",
+            background: saving
+              ? "#64748b"
+              : "#2563eb",
             color: "white",
             border: "none",
             borderRadius: "8px",
             fontWeight: "bold",
+            cursor: "pointer",
           }}
         >
-          Save Production
+          {saving
+            ? "Saving..."
+            : "Save Production"}
         </button>
       </div>
     </>
