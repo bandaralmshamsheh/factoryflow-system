@@ -1,6 +1,26 @@
+import { jsPDF } from "jspdf";
+
 function ExportPdfButton() {
   const handleExport = () => {
-    window.print();
+    const pdf = new jsPDF();
+
+    pdf.setFontSize(20);
+    pdf.text("FactoryFlow Report", 20, 20);
+
+    pdf.setFontSize(12);
+    pdf.text(
+      `Date: ${new Date().toLocaleDateString()}`,
+      20,
+      35
+    );
+
+    pdf.text(
+      "Production Monitoring System",
+      20,
+      45
+    );
+
+    pdf.save("FactoryFlow_Report.pdf");
   };
 
   return (
