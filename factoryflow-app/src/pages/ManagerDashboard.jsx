@@ -5,6 +5,7 @@ import StatCard from "../components/StatCard";
 import ProductionTable from "../components/ProductionTable";
 import ProgressBar from "../components/ProgressBar";
 import ProductionChart from "../components/ProductionChart";
+import LinePerformanceChart from "../components/LinePerformanceChart";
 
 function ManagerDashboard() {
   const { todayEntries } =
@@ -212,6 +213,10 @@ function ManagerDashboard() {
       </div>
 
       <ProductionChart entries={todayEntries} />
+
+      <LinePerformanceChart
+        data={linePerformance}
+      />
 
       <ProductionTable entries={todayEntries} />
     </>
