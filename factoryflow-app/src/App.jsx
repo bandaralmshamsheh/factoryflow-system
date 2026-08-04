@@ -25,7 +25,9 @@ function ManagerApp() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "20px",
+            gap: "15px",
+            flexWrap: "wrap",
+            marginBottom: "25px",
           }}
         >
           <Navigation
@@ -54,7 +56,7 @@ function SupervisorApp() {
           style={{
             display: "flex",
             justifyContent: "flex-end",
-            marginBottom: "20px",
+            marginBottom: "25px",
           }}
         >
           <LogoutButton />
@@ -91,6 +93,8 @@ function App() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        fontSize: "20px",
+        fontWeight: "600",
       }}
     >
       Loading Role...
