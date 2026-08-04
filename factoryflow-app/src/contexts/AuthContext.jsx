@@ -21,6 +21,25 @@ function AuthProvider({ children }) {
     return () => unsubscribe();
   }, [auth]);
 
+  if (loading) {
+    return (
+      <div
+        style={{
+          minHeight: "100vh",
+          background: "#0f172a",
+          color: "white",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          fontSize: "20px",
+          fontWeight: "600",
+        }}
+      >
+        Loading...
+      </div>
+    );
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -28,7 +47,7 @@ function AuthProvider({ children }) {
         auth,
       }}
     >
-      {!loading && children}
+      {children}
     </AuthContext.Provider>
   );
 }
