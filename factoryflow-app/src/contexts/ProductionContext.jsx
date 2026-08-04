@@ -26,7 +26,10 @@ function ProductionProvider({ children }) {
   const addEntry = async (entry) => {
     await addDoc(
       collection(db, "productionEntries"),
-      entry
+      {
+        ...entry,
+        createdAt: new Date().toISOString(),
+      }
     );
   };
 

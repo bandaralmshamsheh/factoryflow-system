@@ -27,13 +27,15 @@ function ProductionTable({ entries }) {
             <th style={{ padding: "12px" }}>Time</th>
             <th style={{ padding: "12px" }}>Production Line</th>
             <th style={{ padding: "12px" }}>Pieces</th>
+            <th style={{ padding: "12px" }}>Notes</th>
+            <th style={{ padding: "12px" }}>Created</th>
           </tr>
         </thead>
 
         <tbody>
-          {entries.map((entry, index) => (
+          {entries.map((entry) => (
             <tr
-              key={index}
+              key={entry.id}
               style={{
                 borderBottom: "1px solid #334155",
               }}
@@ -54,6 +56,18 @@ function ProductionTable({ entries }) {
                 }}
               >
                 {entry.pieces}
+              </td>
+
+              <td style={{ padding: "12px" }}>
+                {entry.notes || "-"}
+              </td>
+
+              <td style={{ padding: "12px" }}>
+                {entry.createdAt
+                  ? new Date(
+                      entry.createdAt
+                    ).toLocaleDateString()
+                  : "-"}
               </td>
             </tr>
           ))}

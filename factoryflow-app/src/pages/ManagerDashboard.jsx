@@ -9,7 +9,7 @@ function ManagerDashboard() {
   const { entries } = useContext(ProductionContext);
 
   const totalProduction = entries.reduce(
-    (sum, entry) => sum + Number(entry.pieces),
+    (sum, entry) => sum + Number(entry.pieces || 0),
     0
   );
 
@@ -18,20 +18,26 @@ function ManagerDashboard() {
     0
   );
 
-  const achievement = (
-    (totalProduction / target) *
-    100
-  ).toFixed(1);
+  const achievement =
+    target > 0
+      ? ((totalProduction / target) * 100).toFixed(1)
+      : 0;
 
   const linePerformance = productionLines.map((line) => {
     const produced = entries
       .filter((entry) => entry.line === line.name)
-      .reduce((sum, entry) => sum + Number(entry.pieces), 0);
+      .reduce(
+        (sum, entry) => sum + Number(entry.pieces || 0),
+        0
+      );
 
     return {
       ...line,
       produced,
-      achievement: ((produced / line.target) * 100).toFixed(1),
+      achievement:
+        line.target > 0
+          ? ((produced / line.target) * 100).toFixed(1)
+          : 0,
     };
   });
 
@@ -42,6 +48,18 @@ function ManagerDashboard() {
   const worstLine = [...linePerformance].sort(
     (a, b) => a.produced - b.produced
   )[0];
+
+  const averageProduction =
+    linePerformance.length > 0
+      ? Math.round(
+          totalProduction / linePerformance.length
+        )
+      : 0;
+
+  const lastEntry =
+    entries.length > 0
+      ? entries[entries.length - 1]
+      : null;
 
   return (
     <>
@@ -54,7 +72,8 @@ function ManagerDashboard() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(180px,1fr))",
           gap: "15px",
           marginTop: "20px",
         }}
@@ -78,6 +97,16 @@ function ManagerDashboard() {
           title="Lines"
           value={productionLines.length}
         />
+
+        <StatCard
+          title="Average Production"
+          value={averageProduction}
+        />
+
+        <StatCard
+          title="Records"
+          value={entries.length}
+        />
       </div>
 
       <div
@@ -95,14 +124,18 @@ function ManagerDashboard() {
         </p>
 
         <ProgressBar
-          value={Math.min(Number(achievement), 100)}
+          value={Math.min(
+            Number(achievement),
+            100
+          )}
         />
       </div>
 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))",
+          gridTemplateColumns:
+            "repeat(auto-fit,minmax(250px,1fr))",
           gap: "15px",
           marginTop: "20px",
         }}
@@ -116,9 +149,11 @@ function ManagerDashboard() {
         >
           <h3>Best Performing Line</h3>
 
-          <h2>{bestLine.name}</h2>
+          <h2>{bestLine?.name || "-"}</h2>
 
-          <p>{bestLine.produced} Pieces</p>
+          <p>
+            {bestLine?.produced || 0} Pieces
+          </p>
         </div>
 
         <div
@@ -130,9 +165,25 @@ function ManagerDashboard() {
         >
           <h3>Lowest Performing Line</h3>
 
-          <h2>{worstLine.name}</h2>
+          <h2>{worstLine?.name || "-"}</h2>
 
-          <p>{worstLine.produced} Pieces</p>
+          <p>
+            {worstLine?.produced || 0} Pieces
+          </p>
+        </div>
+
+        <div
+          style={{
+            background: "#1e293b",
+            padding: "20px",
+            borderRadius: "12px",
+          }}
+        >
+          <h3>Last Update</h3>
+
+          <p>
+            {lastEntry?.hour || "No Data"}
+          </p>
         </div>
       </div>
 
