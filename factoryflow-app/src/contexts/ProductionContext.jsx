@@ -33,10 +33,25 @@ function ProductionProvider({ children }) {
     );
   };
 
+  const todayEntries = entries.filter((entry) => {
+    if (!entry.createdAt) return false;
+
+    const entryDate = new Date(entry.createdAt);
+    const today = new Date();
+
+    return (
+      entryDate.getDate() === today.getDate() &&
+      entryDate.getMonth() === today.getMonth() &&
+      entryDate.getFullYear() ===
+        today.getFullYear()
+    );
+  });
+
   return (
     <ProductionContext.Provider
       value={{
         entries,
+        todayEntries,
         addEntry,
       }}
     >
