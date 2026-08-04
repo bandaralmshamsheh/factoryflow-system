@@ -3,36 +3,46 @@ function Navigation({ screen, setScreen }) {
     <div
       style={{
         display: "flex",
-        gap: "10px",
-        marginBottom: "20px",
+        gap: "12px",
+        flexWrap: "wrap",
       }}
     >
       <button
         onClick={() => setScreen("manager")}
         style={{
           background:
-            screen === "manager" ? "#2563eb" : "#334155",
+            screen === "manager"
+              ? "#2563eb"
+              : "#334155",
           color: "white",
           border: "none",
-          padding: "12px 20px",
-          borderRadius: "8px",
+          padding: "14px 22px",
+          borderRadius: "12px",
+          fontWeight: "600",
+          cursor: "pointer",
+          transition: "0.2s",
         }}
       >
-        Manager Dashboard
+        📊 Manager Dashboard
       </button>
 
       <button
         onClick={() => setScreen("supervisor")}
         style={{
           background:
-            screen === "supervisor" ? "#16a34a" : "#334155",
+            screen === "supervisor"
+              ? "#16a34a"
+              : "#334155",
           color: "white",
           border: "none",
-          padding: "12px 20px",
-          borderRadius: "8px",
+          padding: "14px 22px",
+          borderRadius: "12px",
+          fontWeight: "600",
+          cursor: "pointer",
+          transition: "0.2s",
         }}
       >
-        Production Entry
+        ➕ Production Entry
       </button>
     </div>
   );
