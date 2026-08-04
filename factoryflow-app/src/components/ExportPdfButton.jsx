@@ -1,7 +1,8 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 
-function ExportPdfButton() {
+function
+ ExportPdfButton({ entries }) {
   const handleExport = () => {
     const pdf = new jsPDF();
 
@@ -27,12 +28,12 @@ function ExportPdfButton() {
     autoTable(pdf, {
       startY: 70,
       head: [["Line", "Hour", "Pieces"]],
-      body: [
-        ["Sewing A", "08:00", "120"],
-        ["Sewing B", "09:00", "150"],
-        ["Packing", "10:00", "100"],
-        ["Finishing", "11:00", "80"],
-      ],
+      body: entries.map((entry) => [
+  entry.line,
+  entry.hour,
+  entry.pieces,
+]),
+
       theme: "grid",
     });
 

@@ -101,7 +101,9 @@ function Reports() {
         ))}
       </div>
 
-      <ExportPdfButton />
+      <ExportPdfButton 
+      entries={todayEntries} />
+
     </>
   );
 }
