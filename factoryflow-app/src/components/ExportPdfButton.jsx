@@ -4,23 +4,49 @@ function ExportPdfButton() {
   const handleExport = () => {
     const pdf = new jsPDF();
 
-    pdf.setFontSize(20);
-    pdf.text("FactoryFlow Report", 20, 20);
+    pdf.setFillColor(37, 99, 235);
+    pdf.rect(0, 0, 210, 30, "F");
 
-    pdf.setFontSize(12);
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFontSize(22);
+    pdf.text("FactoryFlow", 20, 18);
+
+    pdf.setTextColor(0, 0, 0);
+
+    pdf.setFontSize(16);
+    pdf.text("Production Report", 20, 45);
+
+    pdf.setFontSize(11);
     pdf.text(
       `Date: ${new Date().toLocaleDateString()}`,
       20,
-      35
+      55
     );
 
+    pdf.line(20, 65, 190, 65);
+
+    pdf.setFontSize(13);
+    pdf.text("Report Summary", 20, 80);
+
+    pdf.setFontSize(11);
+    pdf.text("• Production data exported successfully", 25, 95);
+    pdf.text("• Generated from FactoryFlow System", 25, 105);
+    pdf.text("• Real-Time Production Monitoring", 25, 115);
+
+    pdf.line(20, 130, 190, 130);
+
+    pdf.setFontSize(10);
     pdf.text(
-      "Production Monitoring System",
+      "FactoryFlow - Professional Production Monitoring System",
       20,
-      45
+      150
     );
 
-    pdf.save("FactoryFlow_Report.pdf");
+    pdf.save(
+      `FactoryFlow_Report_${new Date()
+        .toISOString()
+        .split("T")[0]}.pdf`
+    );
   };
 
   return (
