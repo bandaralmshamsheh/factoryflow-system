@@ -13,6 +13,7 @@ import LogoutButton from "./components/LogoutButton";
 import Login from "./pages/Login";
 import ManagerDashboard from "./pages/ManagerDashboard";
 import SupervisorScreen from "./pages/SupervisorScreen";
+import Reports from "./pages/Reports";
 
 function ManagerApp() {
   const [screen, setScreen] = useState("manager");
@@ -38,10 +39,16 @@ function ManagerApp() {
           <LogoutButton />
         </div>
 
-        {screen === "manager" ? (
+        {screen === "manager" && (
           <ManagerDashboard />
-        ) : (
+        )}
+
+        {screen === "supervisor" && (
           <SupervisorScreen />
+        )}
+
+        {screen === "reports" && (
+          <Reports />
         )}
       </MainLayout>
     </ProductionProvider>

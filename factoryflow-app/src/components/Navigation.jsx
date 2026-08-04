@@ -20,10 +20,9 @@ function Navigation({ screen, setScreen }) {
           borderRadius: "12px",
           fontWeight: "600",
           cursor: "pointer",
-          transition: "0.2s",
         }}
       >
-        📊 Manager Dashboard
+        📊 Dashboard
       </button>
 
       <button
@@ -39,10 +38,27 @@ function Navigation({ screen, setScreen }) {
           borderRadius: "12px",
           fontWeight: "600",
           cursor: "pointer",
-          transition: "0.2s",
         }}
       >
-        ➕ Production Entry
+        ➕ Production
+      </button>
+
+      <button
+        onClick={() => setScreen("reports")}
+        style={{
+          background:
+            screen === "reports"
+              ? "#f59e0b"
+              : "#334155",
+          color: "white",
+          border: "none",
+          padding: "14px 22px",
+          borderRadius: "12px",
+          fontWeight: "600",
+          cursor: "pointer",
+        }}
+      >
+        📄 Reports
       </button>
     </div>
   );
